@@ -1,23 +1,13 @@
-# CPU proccess
+# CPU Scheduling Simulator
 
-This template should help get you started developing with Vue 3 in Vite.
+Interactive OS process state diagram and CPU scheduling simulator built with Vue 3 and Vite.
 
-## Recommended IDE Setup
+## Features
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
-
-## Recommended Browser Setup
-
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
+- Animated OS process lifecycle diagram (`New → Ready → Running → Waiting → Terminated`)
+- Interactive Practice Mode supporting **FCFS**, **SJF**, **SRT** (preemptive), and **Round Robin** scheduling
+- Live ready/waiting/terminated queues, process table, event log, and completion statistics (average waiting time, turnaround time, throughput)
+- Deployed to GitHub Pages via `.github/workflows/deploy.yml`
 
 ## Project Setup
 
@@ -25,14 +15,21 @@ See [Vite Configuration Reference](https://vite.dev/config/).
 npm install
 ```
 
-### Compile and Hot-Reload for Development
+### Development Server
 
 ```sh
 npm run dev
 ```
 
-### Compile and Minify for Production
+### Production Build
 
 ```sh
 npm run build
 ```
+
+## Documentation
+
+- [SRT Quick Reference](./SRT_QUICK_REFERENCE.md)
+- [SRT Demo Script](./SRT_DEMO_SCRIPT.md)
+- [SRT Presentation Script](./SRT_PRESENTATION_SCRIPT.md)
+- [Speaker Notes](./SPEAKER_NOTES.md)

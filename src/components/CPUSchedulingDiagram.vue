@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted, computed } from 'vue'
+import { ref, computed, onUnmounted } from 'vue'
 
 const activeState = ref(null)
 const animating = ref(false)
@@ -107,7 +107,19 @@ const getNextProcess = () => {
 }
 
 let simulationInterval = null
+let animationTimeout = null
 let quantumCounter = 0
+
+onUnmounted(() => {
+  if (simulationInterval) {
+    clearInterval(simulationInterval)
+    simulationInterval = null
+  }
+  if (animationTimeout) {
+    clearTimeout(animationTimeout)
+    animationTimeout = null
+  }
+})
 
 const startSimulation = () => {
   if (isSimulationRunning.value) return
@@ -274,14 +286,15 @@ const startAnimation = () => {
 const animateStep = () => {
   if (currentStep.value < flowSteps.length) {
     activeState.value = flowSteps[currentStep.value].state
-    setTimeout(() => {
+    animationTimeout = setTimeout(() => {
       currentStep.value++
       animateStep()
     }, 1500)
   } else {
     animating.value = false
-    setTimeout(() => {
+    animationTimeout = setTimeout(() => {
       activeState.value = null
+      animationTimeout = null
     }, 1000)
   }
 }
@@ -356,8 +369,9 @@ const clearHighlight = () => {
       <!-- Control Panel -->
       <div class="practice-controls">
         <div class="control-group">
-          <label>Algorithm:</label>
+          <label for="algorithm-select">Algorithm:</label>
           <select
+            id="algorithm-select"
             v-model="selectedAlgorithm"
             :disabled="isSimulationRunning"
             class="algorithm-select"
@@ -371,13 +385,13 @@ const clearHighlight = () => {
         </div>
         
         <div v-if="selectedAlgorithm === 'RR'" class="control-group">
-          <label>Time Quantum:</label>
-          <input type="number" v-model.number="timeQuantum" min="1" max="10" :disabled="isSimulationRunning"/>
+          <label for="time-quantum">Time Quantum:</label>
+          <input id="time-quantum" type="number" v-model.number="timeQuantum" min="1" max="10" :disabled="isSimulationRunning"/>
         </div>
 
         <div class="control-group">
-          <label>Speed (ms):</label>
-          <input type="range" v-model.number="simulationSpeed" min="200" max="2000" step="100"/>
+          <label for="simulation-speed">Speed (ms):</label>
+          <input id="simulation-speed" type="range" v-model.number="simulationSpeed" min="200" max="2000" step="100"/>
           <span>{{ simulationSpeed }}ms</span>
         </div>
 
@@ -597,7 +611,7 @@ const clearHighlight = () => {
           </div>
           <div class="stat-card">
             <span class="stat-label">Throughput</span>
-            <span class="stat-value">{{ (completedProcesses.length / currentTime).toFixed(3) }}/unit</span>
+            <span class="stat-value">{{ currentTime > 0 ? (completedProcesses.length / currentTime).toFixed(3) : '0.000' }}/unit</span>
           </div>
         </div>
       </div>
