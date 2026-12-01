@@ -314,12 +314,13 @@ const clearHighlight = () => {
 
 <template>
   <div class="cpu-scheduling-container">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
     <!-- Header -->
     <header class="header">
       <div class="header-content">
         <div class="logo-section">
-          <div class="cpu-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <div class="cpu-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <rect x="4" y="4" width="16" height="16" rx="2"/>
               <rect x="9" y="9" width="6" height="6"/>
               <line x1="9" y1="1" x2="9" y2="4"/>
@@ -338,20 +339,23 @@ const clearHighlight = () => {
           </div>
         </div>
         <button 
+          type="button"
           class="animate-btn" 
           @click="startAnimation" 
           :disabled="animating"
         >
-          <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" aria-hidden="true">
             <path d="M8 5v14l11-7z"/>
           </svg>
           {{ animating ? 'Animating...' : 'Animate Flow' }}
         </button>
         <button 
+          type="button"
           class="practice-btn" 
+          :aria-pressed="showPractice"
           @click="togglePractice"
         >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20" aria-hidden="true">
             <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
           </svg>
           {{ showPractice ? 'Back to Diagram' : 'Practice Mode' }}
@@ -359,12 +363,13 @@ const clearHighlight = () => {
       </div>
     </header>
 
-    <!-- Practice Mode Screen -->
-    <div v-if="showPractice" class="practice-mode">
-      <div class="practice-header">
-        <h2>🎮 CPU Scheduling Practice Mode</h2>
-        <p>Create processes and watch how the CPU scheduler handles them!</p>
-      </div>
+    <main id="main-content" tabindex="-1">
+      <!-- Practice Mode Screen -->
+      <section v-if="showPractice" class="practice-mode" aria-labelledby="practice-heading">
+        <div class="practice-header">
+          <h2 id="practice-heading"><span aria-hidden="true">🎮 </span>CPU Scheduling Practice Mode</h2>
+          <p>Create processes and watch how the CPU scheduler handles them!</p>
+        </div>
 
       <!-- Control Panel -->
       <div class="practice-controls">
@@ -396,29 +401,29 @@ const clearHighlight = () => {
         </div>
 
         <div class="control-buttons">
-          <button class="btn btn-add" @click="addProcess">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+          <button type="button" class="btn btn-add" @click="addProcess">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true">
               <circle cx="12" cy="12" r="10"/>
               <line x1="12" y1="8" x2="12" y2="16"/>
               <line x1="8" y1="12" x2="16" y2="12"/>
             </svg>
             Add Process
           </button>
-          <button class="btn btn-start" @click="startSimulation" :disabled="isSimulationRunning || practiceProcesses.length === 0">
-            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+          <button type="button" class="btn btn-start" @click="startSimulation" :disabled="isSimulationRunning || practiceProcesses.length === 0">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true">
               <path d="M8 5v14l11-7z"/>
             </svg>
             Start
           </button>
-          <button class="btn btn-pause" @click="pauseSimulation" :disabled="!isSimulationRunning">
-            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+          <button type="button" class="btn btn-pause" @click="pauseSimulation" :disabled="!isSimulationRunning">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true">
               <rect x="6" y="4" width="4" height="16"/>
               <rect x="14" y="4" width="4" height="16"/>
             </svg>
             Pause
           </button>
-          <button class="btn btn-reset" @click="resetSimulation">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+          <button type="button" class="btn btn-reset" @click="resetSimulation">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true">
               <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
               <path d="M3 3v5h5"/>
             </svg>
@@ -429,7 +434,7 @@ const clearHighlight = () => {
 
       <!-- Time Display -->
       <div class="time-display">
-        <span class="time-label">⏱️ Current Time:</span>
+        <span class="time-label"><span aria-hidden="true">⏱️ </span>Current Time:</span>
         <span class="time-value">{{ currentTime }}</span>
       </div>
 
@@ -559,19 +564,19 @@ const clearHighlight = () => {
 
       <!-- Process Table -->
       <div class="process-table-section">
-        <h3>📊 Process Table</h3>
+        <h3><span aria-hidden="true">📊 </span>Process Table</h3>
         <div class="table-container">
           <table class="process-table">
             <thead>
               <tr>
-                <th>Process</th>
-                <th>Arrival</th>
-                <th>Burst</th>
-                <th>Remaining</th>
-                <th>Priority</th>
-                <th>State</th>
-                <th>Waiting</th>
-                <th>Turnaround</th>
+                <th scope="col">Process</th>
+                <th scope="col">Arrival</th>
+                <th scope="col">Burst</th>
+                <th scope="col">Remaining</th>
+                <th scope="col">Priority</th>
+                <th scope="col">State</th>
+                <th scope="col">Waiting</th>
+                <th scope="col">Turnaround</th>
               </tr>
             </thead>
             <tbody>
@@ -595,7 +600,7 @@ const clearHighlight = () => {
 
       <!-- Statistics -->
       <div v-if="completedProcesses.length > 0" class="statistics-section">
-        <h3>📈 Statistics</h3>
+        <h3><span aria-hidden="true">📈 </span>Statistics</h3>
         <div class="stats-grid">
           <div class="stat-card">
             <span class="stat-label">Completed</span>
@@ -618,8 +623,8 @@ const clearHighlight = () => {
 
       <!-- Event Log -->
       <div class="event-log-section">
-        <h3>📋 Event Log</h3>
-        <div class="event-log">
+        <h3><span aria-hidden="true">📋 </span>Event Log</h3>
+        <div class="event-log" role="log" aria-label="Simulation event log">
           <div v-for="(log, index) in simulationLog" :key="index" class="log-entry">
             <span class="log-time">[T={{ log.time }}]</span>
             <span class="log-message">{{ log.message }}</span>
@@ -629,10 +634,12 @@ const clearHighlight = () => {
           </div>
         </div>
       </div>
-    </div>
+    </section>
 
     <!-- Main Diagram (shown when not in practice mode) -->
-    <main v-else class="diagram-section">
+    <template v-else>
+    <section class="diagram-section" aria-labelledby="diagram-heading">
+      <h2 id="diagram-heading" class="sr-only">Process State Flow Diagram</h2>
       <div class="flow-diagram">
         <!-- Start Node -->
         <div class="start-end-node start">
@@ -812,10 +819,10 @@ const clearHighlight = () => {
       </div>
 
       <!-- Animation Status -->
-      <div v-if="animating" class="animation-status">
+      <div v-if="animating" class="animation-status" role="status" aria-live="polite">
         <div class="status-content">
-          <div class="status-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <div class="status-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <circle cx="12" cy="12" r="10"/>
               <polyline points="12 6 12 12 16 14"/>
             </svg>
@@ -826,12 +833,12 @@ const clearHighlight = () => {
           <div class="progress-fill" :style="{ width: ((currentStep + 1) / flowSteps.length * 100) + '%' }"></div>
         </div>
       </div>
-    </main>
+    </section>
 
     <!-- Scheduling Algorithms Section (only show when not in practice) -->
-    <section v-if="!showPractice" class="algorithms-section">
+    <section class="algorithms-section">
       <h2>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path d="M12 2L2 7l10 5 10-5-10-5z"/>
           <path d="M2 17l10 5 10-5"/>
           <path d="M2 12l10 5 10-5"/>
@@ -847,7 +854,7 @@ const clearHighlight = () => {
         >
           <div class="algo-header">
             <span :class="`algo-badge algo-badge-${algo.name.toLowerCase()}`">{{ algo.name }}</span>
-            <h4>{{ algo.full }}</h4>
+            <h3>{{ algo.full }}</h3>
           </div>
           <p>{{ algo.description }}</p>
         </div>
@@ -855,9 +862,9 @@ const clearHighlight = () => {
     </section>
 
     <!-- Legend Section (only show when not in practice) -->
-    <section v-if="!showPractice" class="legend-section">
+    <section class="legend-section">
       <h2>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <rect x="3" y="3" width="18" height="18" rx="2"/>
           <line x1="3" y1="9" x2="21" y2="9"/>
           <line x1="9" y1="21" x2="9" y2="9"/>
@@ -866,32 +873,32 @@ const clearHighlight = () => {
       </h2>
       <div class="legend-grid">
         <div class="legend-item">
-          <div class="legend-symbol oval"></div>
+          <div class="legend-symbol oval" aria-hidden="true"></div>
           <span>Start / End</span>
         </div>
         <div class="legend-item">
-          <div class="legend-symbol rectangle"></div>
+          <div class="legend-symbol rectangle" aria-hidden="true"></div>
           <span>Process State</span>
         </div>
         <div class="legend-item">
-          <div class="legend-symbol diamond"></div>
+          <div class="legend-symbol diamond" aria-hidden="true"></div>
           <span>Decision</span>
         </div>
         <div class="legend-item">
-          <div class="legend-symbol queue"></div>
+          <div class="legend-symbol queue" aria-hidden="true"></div>
           <span>Queue</span>
         </div>
         <div class="legend-item">
-          <div class="legend-symbol arrow"></div>
+          <div class="legend-symbol arrow" aria-hidden="true"></div>
           <span>Transition</span>
         </div>
       </div>
     </section>
 
     <!-- State Descriptions (only show when not in practice) -->
-    <section v-if="!showPractice" class="states-section">
+    <section class="states-section">
       <h2>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <circle cx="12" cy="12" r="10"/>
           <line x1="12" y1="16" x2="12" y2="12"/>
           <line x1="12" y1="8" x2="12.01" y2="8"/>
@@ -907,11 +914,13 @@ const clearHighlight = () => {
           @mouseenter="highlightState(state.id)"
           @mouseleave="clearHighlight"
         >
-          <h4>{{ state.name }}</h4>
+          <h3>{{ state.name }}</h3>
           <p>{{ state.description }}</p>
         </div>
       </div>
     </section>
+    </template>
+    </main>
 
     <!-- Footer -->
     <footer class="footer">
@@ -921,6 +930,39 @@ const clearHighlight = () => {
 </template>
 
 <style scoped>
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 200;
+  padding: 0.75rem 1.25rem;
+  background: #4f46e5;
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 8px;
+  text-decoration: none;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+  outline: 3px solid #c7d2fe;
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .cpu-scheduling-container {
   min-height: 100vh;
   background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 50%, #16213e 100%);
@@ -933,7 +975,7 @@ const clearHighlight = () => {
   background: rgba(255, 255, 255, 0.05);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 1.5rem 2rem;
+  padding: 1rem 1.5rem;
   position: sticky;
   top: 0;
   z-index: 100;
@@ -943,8 +985,10 @@ const clearHighlight = () => {
   max-width: 1400px;
   margin: 0 auto;
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
+  gap: 0.75rem 1.25rem;
 }
 
 .logo-section {
@@ -973,7 +1017,7 @@ const clearHighlight = () => {
 .header h1 {
   font-size: 1.8rem;
   font-weight: 700;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #8ea2ff 0%, #c4b5fd 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -981,7 +1025,7 @@ const clearHighlight = () => {
 }
 
 .subtitle {
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(255, 255, 255, 0.78);
   font-size: 0.9rem;
   margin: 0;
 }
@@ -990,8 +1034,9 @@ const clearHighlight = () => {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  min-height: 44px;
   padding: 0.8rem 1.5rem;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #5b6ee1 0%, #6b46c1 100%);
   border: none;
   border-radius: 10px;
   color: white;
@@ -1010,6 +1055,24 @@ const clearHighlight = () => {
 .animate-btn:disabled {
   opacity: 0.7;
   cursor: not-allowed;
+}
+
+.animate-btn:active:not(:disabled),
+.practice-btn:active,
+.btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Keyboard focus stays clearly visible on dark surfaces */
+.skip-link:focus-visible,
+.animate-btn:focus-visible,
+.practice-btn:focus-visible,
+.btn:focus-visible,
+.algorithm-select:focus-visible,
+.control-group select:focus-visible,
+.control-group input:focus-visible {
+  outline: 3px solid #8ea2ff;
+  outline-offset: 3px;
 }
 
 /* Diagram Section */
@@ -1470,13 +1533,13 @@ const clearHighlight = () => {
   color: #fff !important;
 }
 
-.algo-header h4 {
+.algo-header h3 {
   font-size: 1rem;
   margin: 0;
 }
 
 .algorithm-card p {
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(255, 255, 255, 0.78);
   font-size: 0.9rem;
   margin: 0;
   line-height: 1.5;
@@ -1583,19 +1646,19 @@ const clearHighlight = () => {
   background: rgba(255, 255, 255, 0.08);
 }
 
-.state-card h4 {
+.state-card h3 {
   font-size: 0.95rem;
   margin: 0 0 0.25rem 0;
 }
 
 .state-card p {
   font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(255, 255, 255, 0.78);
   margin: 0;
 }
 
 .new-card { border-color: #38ef7d; color: #38ef7d; }
-.ready-card { border-color: #667eea; color: #667eea; }
+.ready-card { border-color: #8ea2ff; color: #8ea2ff; }
 .running-card { border-color: #f093fb; color: #f093fb; }
 .waiting-card { border-color: #f5af19; color: #f5af19; }
 .terminated-card { border-color: #a8edea; color: #a8edea; }
@@ -1605,15 +1668,32 @@ const clearHighlight = () => {
   text-align: center;
   padding: 2rem;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(255, 255, 255, 0.72);
   font-size: 0.9rem;
 }
 
 /* Responsive Design */
 @media (max-width: 900px) {
+  .diagram-section,
+  .algorithms-section,
+  .legend-section,
+  .states-section,
+  .practice-mode {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .flow-diagram {
+    min-height: 0;
+    padding: 1.25rem 1rem;
+  }
+
   .main-flow-area {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto;
+    gap: 1.25rem;
+    margin: 1.5rem 0;
+    padding: 0.5rem;
   }
 
   .ready-state,
@@ -1625,18 +1705,34 @@ const clearHighlight = () => {
     grid-row: auto;
   }
 
+  .state-node {
+    min-width: 0;
+    width: 100%;
+    max-width: 340px;
+  }
+
+  .state-node:hover,
+  .state-node.active {
+    transform: scale(1.02);
+  }
+
+  .waiting-state {
+    margin-top: 0;
+  }
+
   .flow-connections {
     display: none;
   }
 
   .header-content {
-    flex-direction: column;
-    gap: 1rem;
+    justify-content: center;
     text-align: center;
   }
 
   .logo-section {
     flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
   }
 }
 
@@ -1645,8 +1741,9 @@ const clearHighlight = () => {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  min-height: 44px;
   padding: 0.8rem 1.5rem;
-  background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+  background: linear-gradient(135deg, #0f766e 0%, #15803d 100%);
   border: none;
   border-radius: 10px;
   color: white;
@@ -1654,12 +1751,12 @@ const clearHighlight = () => {
   font-weight: 600;
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 15px rgba(56, 239, 125, 0.4);
+  box-shadow: 0 4px 15px rgba(21, 128, 61, 0.4);
 }
 
 .practice-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(56, 239, 125, 0.6);
+  box-shadow: 0 6px 20px rgba(21, 128, 61, 0.55);
 }
 
 /* Practice Mode Styles */
@@ -1676,7 +1773,7 @@ const clearHighlight = () => {
 
 .practice-header h2 {
   font-size: 2rem;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #8ea2ff 0%, #c4b5fd 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -1685,23 +1782,19 @@ const clearHighlight = () => {
 
 /* Styling for the algorithm select control */
 .algorithm-select {
+  min-height: 44px;
   background: rgba(255,255,255,0.03);
   color: #fff;
   border: 1px solid rgba(255,255,255,0.08);
   padding: 0.5rem 0.6rem;
   border-radius: 6px;
 }
-.algorithm-select.select-fcfs {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
-}
-.algorithm-select.select-sjf {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
-}
-.algorithm-select.select-priority {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
-}
+.algorithm-select.select-fcfs,
+.algorithm-select.select-sjf,
+.algorithm-select.select-srt,
+.algorithm-select.select-priority,
 .algorithm-select.select-rr {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  background: linear-gradient(135deg, #5b6ee1 0%, #6b46c1 100%) !important;
 }
 
 /* Try to style options (limited browser control) */
@@ -1739,6 +1832,7 @@ const clearHighlight = () => {
 
 .control-group select,
 .control-group input[type="number"] {
+  min-height: 44px;
   padding: 0.5rem 1rem;
   border-radius: 8px;
   border: 1px solid rgba(255, 255, 255, 0.2);
@@ -1747,15 +1841,16 @@ const clearHighlight = () => {
   font-size: 0.9rem;
 }
 
-.control-group select:focus,
-.control-group input:focus {
+.control-group select:focus:not(:focus-visible),
+.control-group input:focus:not(:focus-visible) {
   outline: none;
-  border-color: #667eea;
+  border-color: #8ea2ff;
 }
 
 .control-group input[type="range"] {
   width: 120px;
-  accent-color: #667eea;
+  min-height: 44px;
+  accent-color: #8ea2ff;
 }
 
 .control-buttons {
@@ -1768,6 +1863,7 @@ const clearHighlight = () => {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  min-height: 44px;
   padding: 0.6rem 1.2rem;
   border: none;
   border-radius: 8px;
@@ -1782,17 +1878,17 @@ const clearHighlight = () => {
 }
 
 .btn-add {
-  background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+  background: linear-gradient(135deg, #0f766e 0%, #15803d 100%);
   color: white;
 }
 
 .btn-start {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #5b6ee1 0%, #6b46c1 100%);
   color: white;
 }
 
 .btn-pause {
-  background: linear-gradient(135deg, #f5af19 0%, #f12711 100%);
+  background: linear-gradient(135deg, #b45309 0%, #c2410c 100%);
   color: white;
 }
 
@@ -1825,7 +1921,7 @@ const clearHighlight = () => {
 .time-value {
   font-size: 2rem;
   font-weight: 700;
-  color: #667eea;
+  color: #8ea2ff;
 }
 
 /* Practice Visualization */
@@ -1953,7 +2049,7 @@ const clearHighlight = () => {
 }
 
 .empty-state {
-  color: rgba(255, 255, 255, 0.3);
+  color: rgba(255, 255, 255, 0.65);
   font-size: 0.8rem;
   padding: 1rem;
   text-align: center;
@@ -2008,7 +2104,7 @@ const clearHighlight = () => {
   flex-direction: column;
   align-items: center;
   gap: 0.5rem;
-  color: rgba(255, 255, 255, 0.3);
+  color: rgba(255, 255, 255, 0.65);
 }
 
 /* I/O Spinner */
@@ -2090,7 +2186,7 @@ const clearHighlight = () => {
 .no-processes {
   text-align: center;
   padding: 2rem;
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(255, 255, 255, 0.7);
 }
 
 /* Statistics */
@@ -2126,7 +2222,7 @@ const clearHighlight = () => {
 .stat-value {
   font-size: 1.5rem;
   font-weight: 700;
-  color: #667eea;
+  color: #8ea2ff;
 }
 
 /* Event Log */
@@ -2153,16 +2249,16 @@ const clearHighlight = () => {
 }
 
 .log-time {
-  color: #667eea;
+  color: #8ea2ff;
   margin-right: 0.75rem;
 }
 
 .log-message {
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(255, 255, 255, 0.85);
 }
 
 .no-logs {
-  color: rgba(255, 255, 255, 0.3);
+  color: rgba(255, 255, 255, 0.65);
   text-align: center;
   padding: 1rem;
 }
@@ -2195,6 +2291,95 @@ const clearHighlight = () => {
 
   .down-arrow {
     transform: rotate(90deg);
+  }
+}
+
+@media (max-width: 560px) {
+  .header {
+    padding: 0.75rem 1rem;
+  }
+
+  .header h1 {
+    font-size: 1.4rem;
+  }
+
+  .cpu-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .animate-btn,
+  .practice-btn {
+    flex: 1 1 100%;
+    justify-content: center;
+    padding: 0.7rem 1rem;
+    font-size: 0.9rem;
+  }
+
+  .practice-mode {
+    padding-top: 1.25rem;
+  }
+
+  .practice-header h2 {
+    font-size: 1.5rem;
+  }
+
+  .practice-controls {
+    padding: 1rem;
+    gap: 1rem;
+  }
+
+  .control-group {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .control-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .btn {
+    justify-content: center;
+    padding: 0.6rem 0.75rem;
+    font-size: 0.85rem;
+  }
+
+  .practice-visualization {
+    padding: 1rem 0.5rem;
+  }
+
+  .process-table th,
+  .process-table td {
+    padding: 0.6rem 0.5rem;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+
+  .stat-value {
+    font-size: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .state-node:hover,
+  .state-node.active,
+  .algorithm-card:hover,
+  .state-card:hover,
+  .animate-btn:hover:not(:disabled),
+  .practice-btn:hover,
+  .btn:hover:not(:disabled) {
+    transform: none;
   }
 }
 </style>
