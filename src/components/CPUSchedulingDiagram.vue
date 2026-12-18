@@ -202,8 +202,10 @@ const simulationStep = () => {
       addLog(`Process ${cpuProcess.value.id} preempted (Time quantum expired)`)
       // Move to end of ready queue
       const idx = practiceProcesses.value.indexOf(cpuProcess.value)
-      practiceProcesses.value.splice(idx, 1)
-      practiceProcesses.value.push(cpuProcess.value)
+      if (idx !== -1) {
+        practiceProcesses.value.splice(idx, 1)
+        practiceProcesses.value.push(cpuProcess.value)
+      }
       cpuProcess.value = null
       quantumCounter = 0
     } else if (Math.random() < 0.1 && selectedAlgorithm.value !== 'SRT' && selectedAlgorithm.value !== 'SJF') {
